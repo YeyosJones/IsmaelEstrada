@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mi plan | Ismael Estrada IFBB PRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">ISMAEL <span>ESTRADA</span></a>
+
+      <input type="checkbox" id="menu-toggle" class="nav__toggle" aria-label="Abrir menú">
+      <label for="menu-toggle" class="nav__burger"><span></span></label>
+
+      <nav class="nav__links">
+        <a href="recetario.html">Recetario</a>
+        <a href="index.html#contacto">Contactar a mi coach</a>
+        <button type="button" class="btn btn--small btn--ghost" id="btn-salir">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="loading"><span></span>Cargando tu plan…</div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="nav__logo">ISMAEL <span>ESTRADA</span></a>
+      <p>Plan personal e intransferible · © 2026 Ismael Estrada IFBB PRO</p>
+      <a href="#" class="footer__top" aria-label="Volver arriba">↑</a>
+    </div>
+  </footer>
+
+  <script src="js/diagnostico.js" data-target="app"></script>
+  <script type="module" src="js/mi-plan.js"></script>
+</body>
+</html>

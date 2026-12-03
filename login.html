@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Iniciar sesión | Ismael Estrada IFBB PRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">ISMAEL <span>ESTRADA</span></a>
+      <nav class="nav__links nav__links--simple">
+        <a href="index.html" class="back-link">← <span class="hide-sm">Volver al&nbsp;</span>sitio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth">
+    <div class="hero__glow"></div>
+    <div class="hero__lines"></div>
+
+    <div class="auth__stack">
+    <section class="demo-box" aria-label="Cuentas de prueba">
+      <p class="demo-box__tag">Versión de demostración</p>
+      <p class="demo-box__text">Pruébala con estas cuentas. Los cambios solo se guardan en tu navegador.</p>
+      <div class="demo-box__cuentas">
+        <button type="button" class="demo-cuenta" data-demo="coach">
+          <strong>Entrar como coach</strong>
+          <span>coach@demo.com<br>Contraseña: demo1234</span>
+        </button>
+        <button type="button" class="demo-cuenta" data-demo="asesorado">
+          <strong>Entrar como asesorado</strong>
+          <span>carlos@demo.com<br>Contraseña: demo1234</span>
+        </button>
+      </div>
+      <button type="button" class="link-btn demo-box__reset" id="btn-restablecer">Restablecer demo</button>
+    </section>
+
+    <form class="form auth__card" id="login-form" novalidate>
+      <p class="eyebrow">Zona de asesorados</p>
+      <h1 class="auth__title">Inicia <span>sesión</span></h1>
+      <p class="muted">Entra con el correo y la contraseña que te dio tu coach para ver tu dieta y tu rutina.</p>
+
+      <label>
+        Correo electrónico
+        <input type="email" id="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+      </label>
+
+      <label>
+        Contraseña
+        <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" required>
+      </label>
+
+      <p class="form__msg" id="msg" role="alert"></p>
+
+      <button type="submit" class="btn btn--full" id="btn-login">Entrar</button>
+      <button type="button" class="link-btn" id="btn-reset">¿Olvidaste tu contraseña?</button>
+    </form>
+    </div>
+  </main>
+
+  <script src="js/diagnostico.js" data-target="msg" data-modo="texto"></script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

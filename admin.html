@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel del coach | Ismael Estrada IFBB PRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">PANEL <span>COACH</span></a>
+      <nav class="nav__links nav__links--simple">
+        <button type="button" class="btn btn--small btn--ghost" id="btn-salir">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin" id="admin">
+    <div class="loading"><span></span>Cargando…</div>
+  </main>
+
+  <!-- Vista previa de cómo lo ve el asesorado -->
+  <div class="preview" id="preview" hidden>
+    <div class="preview__bar">
+      <strong>Vista previa · así lo ve tu asesorado</strong>
+      <button type="button" class="btn btn--small" id="btn-cerrar-preview">Cerrar</button>
+    </div>
+    <div class="preview__body" id="preview-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/diagnostico.js" data-target="admin"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

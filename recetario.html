@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recetario | Ismael Estrada IFBB PRO</title>
+  <meta name="description" content="Recetas fit con sus macros: desayunos, comidas, cenas y snacks de Ismael Estrada, IFBB PRO.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">ISMAEL <span>ESTRADA</span></a>
+
+      <input type="checkbox" id="menu-toggle" class="nav__toggle" aria-label="Abrir menú">
+      <label for="menu-toggle" class="nav__burger"><span></span></label>
+
+      <nav class="nav__links">
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#galeria">Mi trabajo</a>
+        <a href="recetario.html" class="is-active">Recetario</a>
+        <a href="login.html">Asesorados</a>
+        <a href="index.html#contacto" class="btn btn--small">Contáctame</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero__lines"></div>
+      <div class="container">
+        <p class="eyebrow">Recetario</p>
+        <h1 class="title page-hero__title">Come rico, <span>come fit</span></h1>
+        <p class="page-hero__text">
+          Recetas sencillas con sus macros para desayuno, comida, cena y snacks.
+          Si eres asesorado, tu dieta personal con tus cantidades exactas está en tu cuenta.
+        </p>
+        <a href="login.html" class="btn page-hero__btn">Entrar a mi plan</a>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="recipes-toolbar">
+          <div class="filters" id="filtros" role="group" aria-label="Filtrar recetas"></div>
+          <input type="search" id="buscar" class="search" placeholder="Buscar receta o ingrediente…">
+        </div>
+
+        <div class="recipes" id="recetas">
+          <div class="loading loading--inline"><span></span>Cargando recetas…</div>
+        </div>
+        <p class="note">Los macros son aproximados. Ajusta las porciones a las cantidades de tu plan.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <h2 class="title title--sm">¿Quieres un plan <span>hecho para ti</span>?</h2>
+        <a href="index.html#contacto" class="btn">Quiero mi plan</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="nav__logo">ISMAEL <span>ESTRADA</span></a>
+      <p>© 2026 Ismael Estrada · IFBB PRO. Todos los derechos reservados.</p>
+      <a href="#" class="footer__top" aria-label="Volver arriba">↑</a>
+    </div>
+  </footer>
+
+  <script src="js/diagnostico.js" data-target="recetas"></script>
+  <script type="module" src="js/recetario.js"></script>
+</body>
+</html>
