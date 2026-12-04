@@ -1,6 +1,7 @@
 import { api, mensajeError } from "./api.js";
 import { renderPlan, planBase, esc } from "./plan-render.js";
 import { initRecetas, recetasSinGuardar, guardarAtajo } from "./admin-recetas.js";
+import { initVideos, videosSinGuardar, guardarAtajoVideos } from "./admin-videos.js";
 import { generarPdf } from "./pdf.js";
 
 const root = document.getElementById("admin");
@@ -266,20 +267,33 @@ function pintarShell() {
   <div class="ad-tabs" role="tablist">
     <button type="button" data-view="asesorados" class="is-active">Asesorados</button>
     <button type="button" data-view="recetas">Recetario</button>
-    <a href="recetario.html" target="_blank" rel="noopener" class="ad-tabs__link">Ver recetario público ↗</a>
+    <button type="button" data-view="videos">Rutinas</button>
+    <a href="recetario.html" target="_blank" rel="noopener" class="ad-tabs__link" id="ver-publico" hidden>Ver página pública ↗</a>
   </div>
   <div id="view"></div>`;
 }
 
+// ¿Hay cambios sin guardar en la sección abierta?
+function algoSinGuardar() {
+  if (vista === "recetas") return recetasSinGuardar();
+  if (vista === "videos") return videosSinGuardar();
+  return sinGuardar;
+}
+
 async function cambiarVista(nueva) {
   if (nueva === vista) return;
-  if ((sinGuardar || recetasSinGuardar()) && !confirm("Tienes cambios sin guardar. ¿Cambiar de sección sin guardar?")) return;
+  if (algoSinGuardar() && !confirm("Tienes cambios sin guardar. ¿Cambiar de sección sin guardar?")) return;
   sinGuardar = false;
   vista = nueva;
   actual = null;
   root.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("is-active", b.dataset.view === nueva));
+  const ver = document.getElementById("ver-publico");
+  ver.hidden = nueva === "asesorados";
+  ver.href = nueva === "videos" ? "rutinas.html" : "recetario.html";
   if (nueva === "recetas") {
     await initRecetas(document.getElementById("view"), toast);
+  } else if (nueva === "videos") {
+    await initVideos(document.getElementById("view"), toast);
   } else {
     await cargarPlanes();
     pintar();
@@ -533,13 +547,14 @@ document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
     e.preventDefault();
     if (vista === "recetas") guardarAtajo();
+    else if (vista === "videos") guardarAtajoVideos();
     else if (actual) guardar();
   }
   if (e.key === "Escape") cerrarPreview();
 });
 
 window.addEventListener("beforeunload", (e) => {
-  if (sinGuardar || recetasSinGuardar()) { e.preventDefault(); e.returnValue = ""; }
+  if (algoSinGuardar()) { e.preventDefault(); e.returnValue = ""; }
 });
 
 document.getElementById("btn-cerrar-preview").addEventListener("click", cerrarPreview);
@@ -566,7 +581,7 @@ async function iniciar() {
 }
 
 document.getElementById("btn-salir").addEventListener("click", async () => {
-  if ((sinGuardar || recetasSinGuardar()) && !confirm("Tienes cambios sin guardar. ¿Salir de todos modos?")) return;
+  if (algoSinGuardar() && !confirm("Tienes cambios sin guardar. ¿Salir de todos modos?")) return;
   sinGuardar = false;
   try { await api.logout(); } catch {}
   location.replace("login.html");

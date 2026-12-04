@@ -4,7 +4,7 @@
 // de cada visitante (localStorage). Así la demo se puede publicar en
 // GitHub Pages y cada persona la prueba sin afectar a las demás.
 // =========================================================
-import { datosIniciales } from "./demo-datos.js";
+import { datosIniciales, videosIniciales } from "./demo-datos.js";
 
 const CLAVE = "ie_demo_datos_v1";
 const CLAVE_SESION = "ie_demo_sesion_v1";
@@ -14,7 +14,11 @@ let sesionMemoria = null;
 function leer() {
   try {
     const txt = localStorage.getItem(CLAVE);
-    if (txt) return JSON.parse(txt);
+    if (txt) {
+      const d = JSON.parse(txt);
+      if (!d.videos) Object.assign(d, videosIniciales()); // visitantes de antes de "Rutinas"
+      return d;
+    }
   } catch {}
   if (!memoria) memoria = datosIniciales();
   return memoria;
@@ -229,6 +233,45 @@ export const api = {
     exigirCoach();
     const d = leer();
     d.recetas = d.recetas.filter((r) => r.id !== String(id));
+    guardar(d);
+    return { ok: true };
+  },
+
+  // ---------- Rutinas (videos) ----------
+  async videos() {
+    await pausa();
+    const orden = ["principiante", "intermedio", "avanzado"];
+    const lista = structuredClone(leer().videos || []);
+    lista.sort((a, b) => orden.indexOf(a.nivel) - orden.indexOf(b.nivel) || (a.nombre || "").localeCompare(b.nombre || "", "es"));
+    return { videos: lista };
+  },
+
+  async guardarVideo(video) {
+    await pausa(120);
+    exigirCoach();
+    const x = structuredClone(video || {});
+    if (!String(x.nombre || "").trim()) throw falla("Ponle nombre al ejercicio.");
+    x.puntos = (x.puntos || []).filter(Boolean);
+    const d = leer();
+    if (!d.videos) Object.assign(d, videosIniciales());
+    let id = x.id ? String(x.id) : null;
+    if (id) {
+      const i = d.videos.findIndex((y) => y.id === id);
+      if (i < 0) throw falla("Ese ejercicio ya no existe.", 404);
+      d.videos[i] = { ...x, id };
+    } else {
+      id = String(d.siguienteVideo++);
+      d.videos.push({ ...x, id });
+    }
+    guardar(d);
+    return { id };
+  },
+
+  async eliminarVideo(id) {
+    await pausa();
+    exigirCoach();
+    const d = leer();
+    d.videos = (d.videos || []).filter((x) => x.id !== String(id));
     guardar(d);
     return { ok: true };
   },

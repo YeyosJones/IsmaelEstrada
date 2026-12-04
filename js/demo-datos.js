@@ -4,6 +4,7 @@
 // Son datos inventados: no uses aquí información de personas reales.
 // =========================================================
 import { RECETAS_BASE } from "./recetas-base.js";
+import { EJERCICIOS_BASE } from "./videos-base.js";
 
 export const CUENTAS_DEMO = {
   coach: { email: "coach@demo.com", password: "demo1234" },
@@ -205,5 +206,13 @@ export function datosIniciales() {
     },
     recetas: RECETAS_BASE.map((r, i) => ({ ...structuredClone(r), id: String(i + 1), imagen: "" })),
     siguienteReceta: RECETAS_BASE.length + 1,
+    ...videosIniciales(),
+  };
+}
+
+export function videosIniciales() {
+  return {
+    videos: EJERCICIOS_BASE.map((x, i) => ({ ...structuredClone(x), id: String(i + 1), video: x.video || "" })),
+    siguienteVideo: EJERCICIOS_BASE.length + 1,
   };
 }
