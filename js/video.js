@@ -27,6 +27,11 @@ export const GRUPOS = {
 export function leerVideo(url) {
   const texto = String(url || "").trim();
   if (!texto) return null;
+
+  // Solo en la demo: "demo:0:45" simula un video para enseñar cómo se verá
+  const demo = texto.match(/^demo:(\d{1,2}:\d{2})$/);
+  if (demo) return { tipo: "demo", nombre: "Video de ejemplo", vertical: false, duracion: demo[1] };
+
   let u;
   try {
     u = new URL(texto);
@@ -92,8 +97,25 @@ export const AYUDA_ENLACE =
 
 const icono = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 
+function miniaturaDemo(e, vid) {
+  return `
+    <button type="button" class="exercise__media exercise__media--demo nivel-${esc(e.nivel)}" data-play="${esc(e.id || "")}" aria-label="Ver video: ${esc(e.nombre)}">
+      <span class="thumb">
+        <span class="thumb__nivel">${esc(NIVELES[e.nivel] || "")}</span>
+        <span class="thumb__titulo">${esc(e.nombre || "")}</span>
+        <span class="thumb__firma">Ismael Estrada · IFBB PRO</span>
+      </span>
+      <span class="exercise__play">${icono}</span>
+      <span class="exercise__dur">${esc(vid.duracion)}</span>
+    </button>`;
+}
+
 export function renderVideoCard(e = {}) {
   const vid = leerVideo(e.video);
+  if (vid?.tipo === "demo") return renderVideoCard({ ...e, video: "" }).replace(
+    /<div class="exercise__media exercise__media--vacio">[\s\S]*?<\/div>/,
+    miniaturaDemo(e, vid)
+  );
   const nivel = NIVELES[e.nivel] || "Nivel";
   const puntos = (e.puntos || []).filter(Boolean);
   const meta = [GRUPOS[e.grupo], e.series].filter(Boolean).join(" · ");
@@ -130,6 +152,7 @@ export function abrirReproductor(ejercicio) {
   capa.setAttribute("role", "dialog");
   capa.setAttribute("aria-modal", "true");
   capa.setAttribute("aria-label", ejercicio.nombre || "Video");
+  if (vid.tipo === "demo") return reproductorDemo(ejercicio, vid);
   const medio = vid.archivo
     ? `<video src="${esc(vid.archivo)}" controls autoplay playsinline></video>`
     : `<iframe src="${esc(vid.embed)}" title="${esc(ejercicio.nombre || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -149,8 +172,64 @@ export function abrirReproductor(ejercicio) {
   capa.querySelector(".player__close").focus();
 }
 
+// Reproductor de ejemplo (solo demo): simula la reproducción y explica qué irá ahí
+function reproductorDemo(ejercicio, vid) {
+  cerrarReproductor();
+  const [m, s] = vid.duracion.split(":").map(Number);
+  const total = m * 60 + s;
+  const fmt = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+  const capa = document.createElement("div");
+  capa.className = "player";
+  capa.setAttribute("role", "dialog");
+  capa.setAttribute("aria-modal", "true");
+  capa.setAttribute("aria-label", ejercicio.nombre || "Video");
+  capa.innerHTML = `
+    <div class="player__box">
+      <div class="player__bar">
+        <strong>${esc(ejercicio.nombre || "")}</strong>
+        <button type="button" class="player__close" aria-label="Cerrar video">×</button>
+      </div>
+      <div class="player__frame demo-video nivel-${esc(ejercicio.nivel)}">
+        <div class="demo-video__aviso">
+          <span class="demo-video__tag">Video de ejemplo</span>
+          <p>Aquí se reproducirá el video del coach mostrando la técnica de <strong>${esc(ejercicio.nombre || "este ejercicio")}</strong>.</p>
+          <p class="demo-video__nota">En la página real el video se ve directo desde YouTube, TikTok o Instagram.</p>
+        </div>
+        <div class="demo-video__controles">
+          <button type="button" class="demo-video__pausa" aria-label="Pausar">❚❚</button>
+          <div class="demo-video__barra"><i></i></div>
+          <span class="demo-video__tiempo">0:00 / ${fmt(total)}</span>
+        </div>
+      </div>
+    </div>`;
+  const barra = capa.querySelector(".demo-video__barra i");
+  const tiempo = capa.querySelector(".demo-video__tiempo");
+  const pausa = capa.querySelector(".demo-video__pausa");
+  let t = 0;
+  let corriendo = true;
+  capa._timer = setInterval(() => {
+    if (!corriendo) return;
+    t = t >= total ? 0 : t + 1;
+    barra.style.width = `${(t / total) * 100}%`;
+    tiempo.textContent = `${fmt(t)} / ${fmt(total)}`;
+  }, 1000);
+  pausa.addEventListener("click", () => {
+    corriendo = !corriendo;
+    pausa.textContent = corriendo ? "❚❚" : "▶";
+    pausa.setAttribute("aria-label", corriendo ? "Pausar" : "Reproducir");
+  });
+  capa.addEventListener("click", (ev) => {
+    if (ev.target === capa || ev.target.closest(".player__close")) cerrarReproductor();
+  });
+  document.body.appendChild(capa);
+  document.body.style.overflow = "hidden";
+  capa.querySelector(".player__close").focus();
+}
+
 export function cerrarReproductor() {
-  document.querySelector(".player")?.remove();
+  const capa = document.querySelector(".player");
+  if (capa?._timer) clearInterval(capa._timer);
+  capa?.remove();
   document.body.style.overflow = "";
 }
 

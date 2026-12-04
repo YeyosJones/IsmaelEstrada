@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261204">
 </head>
 <body>
 
@@ -49,16 +49,28 @@
       <div class="container">
         <div class="niveles" id="niveles" role="group" aria-label="Filtrar por nivel">
           <button type="button" data-nivel="todos" class="nivel-card is-active">
-            <strong>Todos</strong><span>Ver todos los ejercicios</span>
+            <span class="nivel-card__icono nivel-card__icono--todos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <strong>Todos</strong>
+            <span class="nivel-card__desc">Todos los ejercicios</span>
+            <span class="nivel-card__cuenta" data-cuenta="todos"></span>
           </button>
           <button type="button" data-nivel="principiante" class="nivel-card">
-            <strong>Principiante</strong><span>Aprende la técnica base</span>
+            <span class="nivel-card__icono" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+            <strong>Principiante</strong>
+            <span class="nivel-card__desc">Aprende la técnica base</span>
+            <span class="nivel-card__cuenta" data-cuenta="principiante"></span>
           </button>
           <button type="button" data-nivel="intermedio" class="nivel-card">
-            <strong>Intermedio</strong><span>Más carga y control</span>
+            <span class="nivel-card__icono" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+            <strong>Intermedio</strong>
+            <span class="nivel-card__desc">Más carga y control</span>
+            <span class="nivel-card__cuenta" data-cuenta="intermedio"></span>
           </button>
           <button type="button" data-nivel="avanzado" class="nivel-card">
-            <strong>Avanzado</strong><span>Técnicas de intensidad</span>
+            <span class="nivel-card__icono" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            <strong>Avanzado</strong>
+            <span class="nivel-card__desc">Técnicas de intensidad</span>
+            <span class="nivel-card__cuenta" data-cuenta="avanzado"></span>
           </button>
         </div>
 
@@ -90,7 +102,7 @@
     </div>
   </footer>
 
-  <script src="js/diagnostico.js" data-target="ejercicios"></script>
-  <script type="module" src="js/rutinas.js"></script>
+  <script src="js/diagnostico.js?v=20261204" data-target="ejercicios"></script>
+  <script type="module" src="js/rutinas.js?v=20261204"></script>
 </body>
 </html>

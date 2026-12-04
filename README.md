@@ -20,7 +20,7 @@ El botón **Restablecer demo** deja todo como estaba al principio.
 
 - **Presentación:** quién es, trayectoria, servicios, galería y redes sociales.
 - **Recetario:** recetas fit con calorías y macros, con filtros por tipo de comida y un buscador.
-- **Rutinas:** videos de ejercicios para principiantes, intermedios y avanzados, con filtro por grupo muscular y los puntos clave de técnica.
+- **Rutinas:** videos de ejercicios para principiantes, intermedios y avanzados, con filtro por grupo muscular y los puntos clave de técnica. En la demo los videos son de ejemplo: el coach pega los enlaces de sus propios videos desde el panel.
 - **Zona de asesorados:** cada asesorado entra con su usuario y ve solo su dieta, su rutina, sus indicaciones y su seguimiento.
 - **PDFs membretados:** el asesorado y el coach descargan la dieta o la rutina en PDF.
 - **Panel del coach:**

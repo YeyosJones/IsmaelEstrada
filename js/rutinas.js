@@ -75,6 +75,10 @@ async function cargar() {
     cont.innerHTML = `<div class="empty-box"><strong>Muy pronto nuevos videos.</strong></div>`;
     return;
   }
+  document.querySelectorAll("[data-cuenta]").forEach((el) => {
+    const n = el.dataset.cuenta === "todos" ? ejercicios.length : ejercicios.filter((x) => x.nivel === el.dataset.cuenta).length;
+    el.textContent = `${n} ${n === 1 ? "ejercicio" : "ejercicios"}`;
+  });
   pintarGrupos();
   pintar();
 }

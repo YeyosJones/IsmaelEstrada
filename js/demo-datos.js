@@ -210,9 +210,15 @@ export function datosIniciales() {
   };
 }
 
+// Duraciones de los videos de ejemplo (en la demo no hay videos reales:
+// se muestran miniaturas y un reproductor de ejemplo)
+const DURACIONES = ["0:42", "0:38", "0:51", "0:35", "0:29", "1:04", "0:48", "1:12", "0:56", "0:44", "1:18", "0:58", "1:06", "1:09", "0:53"];
+export const videoDemo = (i) => `demo:${DURACIONES[i % DURACIONES.length]}`;
+
 export function videosIniciales() {
   return {
-    videos: EJERCICIOS_BASE.map((x, i) => ({ ...structuredClone(x), id: String(i + 1), video: x.video || "" })),
+    videos: EJERCICIOS_BASE.map((x, i) => ({ ...structuredClone(x), id: String(i + 1), video: videoDemo(i) })),
     siguienteVideo: EJERCICIOS_BASE.length + 1,
+    videosDemo: true,
   };
 }

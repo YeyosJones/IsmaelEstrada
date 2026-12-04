@@ -41,6 +41,7 @@ function htmlLista() {
 function estadoEnlace(url) {
   if (!url) return { clase: "", texto: "Sin video: la tarjeta mostrará \"Video próximamente\"." };
   const vid = leerVideo(url);
+  if (vid?.tipo === "demo") return { clase: "ok", texto: "Video de ejemplo de la demo. Para poner uno real, borra esto y pega el enlace del video." };
   return vid
     ? { clase: "ok", texto: `✔ Enlace reconocido: ${vid.nombre}.` }
     : { clase: "error", texto: "No reconozco este enlace. " + AYUDA_ENLACE };

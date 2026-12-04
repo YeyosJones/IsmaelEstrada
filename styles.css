@@ -2268,3 +2268,315 @@ button.btn { font-family: var(--font-cond); }
   .nav__links a:not(.btn) { font-size: 0.92rem; letter-spacing: 0.06em; }
   .nav__links .btn--small { padding: 9px 16px; }
 }
+
+/* ---------- Selector de nivel (versión 2) ---------- */
+.niveles { gap: 16px; margin-bottom: 30px; }
+.nivel-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "icono cuenta"
+    "titulo titulo"
+    "desc desc";
+  align-items: start;
+  row-gap: 6px;
+  min-height: 150px;
+  padding: 20px 20px 22px;
+  border: 1px solid #26262b;
+  border-top: 1px solid #26262b;
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(227, 18, 27, 0.10), transparent 55%),
+    linear-gradient(165deg, #1b1b1f, #111113);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.nivel-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.nivel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(227, 18, 27, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(227, 18, 27, 0.15);
+}
+.nivel-card:hover::after { transform: scaleX(1); }
+.nivel-card.is-active {
+  border-color: var(--red);
+  background:
+    repeating-linear-gradient(-55deg, transparent 0 22px, rgba(227, 18, 27, 0.07) 22px 24px),
+    radial-gradient(120% 100% at 100% 0%, rgba(227, 18, 27, 0.35), transparent 60%),
+    linear-gradient(165deg, #3a070a, #150708 75%);
+  box-shadow: 0 18px 44px rgba(227, 18, 27, 0.22), 0 0 0 1px var(--red);
+}
+.nivel-card.is-active::after { transform: scaleX(1); }
+
+.nivel-card__icono {
+  grid-area: icono;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 30px;
+}
+.nivel-card__icono i {
+  display: block;
+  width: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.nivel-card__icono i:nth-child(1) { height: 12px; }
+.nivel-card__icono i:nth-child(2) { height: 20px; }
+.nivel-card__icono i:nth-child(3) { height: 30px; }
+.nivel-card__icono i.on { background: var(--red); box-shadow: 0 0 10px rgba(227, 18, 27, 0.6); }
+.nivel-card__icono--todos {
+  display: grid;
+  grid-template-columns: repeat(2, 12px);
+  grid-auto-rows: 12px;
+  gap: 4px;
+  height: auto;
+}
+.nivel-card__icono--todos i,
+.nivel-card__icono--todos i:nth-child(n) { width: 12px; height: 12px; background: var(--red); }
+.nivel-card__icono--todos i:nth-child(2),
+.nivel-card__icono--todos i:nth-child(3) { background: rgba(255, 255, 255, 0.85); }
+
+.nivel-card__cuenta {
+  grid-area: cuenta;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.nivel-card__cuenta:empty { display: none; }
+.nivel-card.is-active .nivel-card__cuenta { background: rgba(0, 0, 0, 0.35); color: #fff; border-color: rgba(255, 255, 255, 0.15); }
+.nivel-card strong {
+  grid-area: titulo;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.nivel-card .nivel-card__desc {
+  grid-area: desc;
+  font-size: 0.92rem;
+  color: var(--gray-2);
+  line-height: 1.4;
+}
+.nivel-card.is-active .nivel-card__desc { color: var(--gray); }
+
+@media (max-width: 980px) {
+  .nivel-card { min-height: 130px; }
+}
+@media (max-width: 600px) {
+  .niveles { gap: 10px; }
+  .nivel-card { min-height: 0; padding: 14px 14px 16px; row-gap: 4px; border-radius: 8px; }
+  .nivel-card strong { font-size: 1.25rem; margin-top: 6px; }
+  .nivel-card .nivel-card__desc { font-size: 0.78rem; }
+  .nivel-card__cuenta { font-size: 0.68rem; padding: 2px 8px; letter-spacing: 0.06em; }
+  .nivel-card__icono { height: 22px; }
+  .nivel-card__icono i { width: 6px; }
+  .nivel-card__icono i:nth-child(1) { height: 9px; }
+  .nivel-card__icono i:nth-child(2) { height: 15px; }
+  .nivel-card__icono i:nth-child(3) { height: 22px; }
+  .nivel-card__icono--todos { grid-template-columns: repeat(2, 9px); grid-auto-rows: 9px; gap: 3px; }
+  .nivel-card__icono--todos i, .nivel-card__icono--todos i:nth-child(n) { width: 9px; height: 9px; }
+}
+
+/* ---------- Miniaturas de ejemplo (demo) ---------- */
+.exercise__media--demo {
+  overflow: hidden;
+  text-align: left;
+  background:
+    linear-gradient(90deg, #0a0a0b 0%, rgba(10, 10, 11, 0.94) 42%, rgba(10, 10, 11, 0.15) 72%, rgba(10, 10, 11, 0.45) 100%),
+    url("img/ismael-hero.jpg") right -6% top 14% / 58% auto no-repeat,
+    radial-gradient(circle at 78% 40%, rgba(227, 18, 27, 0.55), transparent 55%),
+    linear-gradient(140deg, #2a0306, #0d0d0f 70%);
+}
+.exercise__media--demo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: #8a8a93;
+}
+.exercise__media--demo.nivel-intermedio::before { background: #ff4d55; }
+.exercise__media--demo.nivel-avanzado::before { background: var(--red); box-shadow: 0 0 14px var(--red); }
+.thumb {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  bottom: 16px;
+  width: 58%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.thumb__nivel {
+  align-self: flex-start;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e7e7ea;
+}
+.nivel-intermedio .thumb__nivel { background: rgba(227, 18, 27, 0.25); color: #ff8a8f; }
+.nivel-avanzado .thumb__nivel { background: var(--red); color: #fff; }
+.thumb__titulo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.thumb__firma {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  padding-top: 6px;
+  border-top: 2px solid var(--red);
+  align-self: flex-start;
+}
+.exercise__media--demo .exercise__play {
+  position: absolute;
+  left: 76%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+}
+.exercise__media--demo:hover .exercise__play,
+.exercise__media--demo:focus-visible .exercise__play { transform: translate(-50%, -50%) scale(1.1); }
+.exercise__media--demo .exercise__play svg { width: 22px; height: 22px; }
+.exercise__dur {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(0, 0, 0, 0.82);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+/* Reproductor de ejemplo */
+.demo-video {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 9, 0.96) 0%, rgba(8, 8, 9, 0.85) 45%, rgba(8, 8, 9, 0.3) 75%, rgba(8, 8, 9, 0.6) 100%),
+    url("img/ismael-hero.jpg") right 2% top 12% / 44% auto no-repeat,
+    radial-gradient(circle at 78% 40%, rgba(227, 18, 27, 0.5), transparent 55%),
+    #0b0b0c;
+}
+.demo-video__aviso {
+  max-width: 58%;
+  padding: clamp(18px, 4vw, 40px);
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.demo-video__tag {
+  display: inline-block;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--red);
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+.demo-video__aviso p { color: #d8d8dd; font-size: clamp(0.85rem, 1.8vw, 1.1rem); line-height: 1.5; }
+.demo-video__aviso strong { color: #fff; }
+.demo-video__nota { margin-top: 8px; color: var(--gray-2) !important; font-size: clamp(0.75rem, 1.4vw, 0.92rem) !important; }
+.demo-video__controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent);
+}
+.demo-video__pausa {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.demo-video__barra { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.demo-video__barra i { display: block; height: 100%; width: 0; background: var(--red); transition: width 1s linear; }
+.demo-video__tiempo { flex-shrink: 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: #e5e5e8; }
+
+@media (max-width: 600px) {
+  .thumb { left: 14px; width: 60%; }
+  .thumb__titulo { font-size: 1.3rem; }
+  .demo-video { background-size: auto, 50% auto, auto, auto; }
+  .demo-video__aviso { max-width: 70%; }
+  .demo-video__nota { display: none; }
+}
+.nivel-card { grid-template-columns: auto minmax(0, 1fr); }
+.nivel-card__icono { flex-shrink: 0; min-width: max-content; }
+.nivel-card__cuenta { justify-self: end; }
+.thumb__titulo { line-height: 1.06; padding-top: 0.08em; }
+/* En pantallas táctiles no "flotan" al tocarlas */
+@media (hover: none) {
+  .nivel-card:hover { transform: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); border-color: #26262b; }
+  .nivel-card:hover::after { transform: scaleX(0); }
+  .nivel-card.is-active:hover { border-color: var(--red); box-shadow: 0 18px 44px rgba(227, 18, 27, 0.22), 0 0 0 1px var(--red); }
+  .nivel-card.is-active:hover::after { transform: scaleX(1); }
+  .exercise:hover { transform: none; }
+}
+.nivel-card .nivel-card__icono { display: flex; line-height: 0; }
+.nivel-card .nivel-card__icono--todos { display: grid; }
+.nivel-card .nivel-card__cuenta { display: inline-block; line-height: 1.4; }
+@media (max-width: 400px) {
+  .nivel-card {
+    grid-template-columns: auto;
+    grid-template-areas: "icono" "titulo" "desc" "cuenta";
+  }
+  .nivel-card__cuenta { justify-self: start; margin-top: 6px; }
+  .thumb__firma { font-size: 0.62rem; letter-spacing: 0.08em; }
+}

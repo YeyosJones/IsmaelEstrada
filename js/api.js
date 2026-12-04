@@ -17,6 +17,15 @@ function leer() {
     if (txt) {
       const d = JSON.parse(txt);
       if (!d.videos) Object.assign(d, videosIniciales()); // visitantes de antes de "Rutinas"
+      if (!d.videosDemo) {
+        // visitantes que vieron Rutinas sin videos de ejemplo: se los ponemos
+        const base = videosIniciales().videos;
+        d.videos.forEach((x) => {
+          const igual = base.find((b) => b.nombre === x.nombre);
+          if (!x.video && igual) x.video = igual.video;
+        });
+        d.videosDemo = true;
+      }
       return d;
     }
   } catch {}
